@@ -1,0 +1,29 @@
+{
+  "name": "ytdlp-gui",
+  "version": "1.0.0",
+  "description": "Interface Gráfica para o yt-dlp",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "DRI_PRIME=1 electron . --disable-gpu-vsync",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "youtube",
+    "downloader",
+    "yt-dlp",
+    "electron"
+  ],
+  "author": "Kaiman",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.3"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "electron-is-dev": "^3.0.1",
+    "electron-store": "^10.1.0",
+    "electron-util": "^0.18.1",
+    "fluent-ffmpeg": "^2.1.3"
+  }
+}

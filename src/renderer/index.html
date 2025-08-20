@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Musiks</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header com logo e título -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h1 class="app-title">Musiks</h1>
+            </div>
+            <div class="header-subtitle">
+                Baixe suas músicas e vídeos favoritos
+            </div>
+        </header>
+
+        <!-- Área principal -->
+        <main class="main-content">
+            <!-- Seção de input -->
+            <section class="input-section">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <input type="text" id="url-input" placeholder="Cole a URL do YouTube aqui..." spellcheck="false">
+                        <button id="paste-btn" class="paste-btn" title="Colar da área de transferência">
+                            <i class="fas fa-clipboard"></i>
+                        </button>
+                    </div>
+                    <button id="download-btn" class="download-btn">
+                        <div class="btn-content">
+                            <i class="fas fa-download"></i>
+                            <span>Baixar</span>
+                        </div>
+                        <div class="btn-loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Opções de formato e qualidade -->
+            <section class="options-section">
+                <div class="options-grid">
+                    <!-- Seletor de Formato -->
+                    <div class="option-group">
+                        <label for="format-select" class="option-label">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Formato</span>
+                        </label>
+                        <div class="custom-select">
+                            <select id="format-select">
+                                <optgroup label="Vídeo">
+                                    <option value="mp4">MP4</option>
+                                    <option value="webm">WebM</option>
+                                    <option value="mkv">MKV</option>
+                                    <option value="flv">FLV</option>
+                                    <option value="avi">AVI</option>
+                                    <option value="mov">MOV</option>
+                                    <option value="3gp">3GP</option>
+                                </optgroup>
+                                <optgroup label="Áudio">
+                                    <option value="mp3" selected>MP3</option>
+                                    <option value="aac">AAC</option>
+                                    <option value="ogg">OGG</option>
+                                    <option value="opus">OPUS</option>
+                                    <option value="m4a">M4A</option>
+                                    <option value="flac">FLAC</option>
+                                    <option value="wav">WAV</option>
+                                </optgroup>
+                            </select>
+                            <div class="select-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seletor de Qualidade -->
+                    <div class="option-group">
+                        <label for="quality-select" class="option-label">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Qualidade</span>
+                        </label>
+                        <div class="custom-select">
+                            <select id="quality-select">
+                                <!-- As opções serão preenchidas dinamicamente via JS -->
+                            </select>
+                            <div class="select-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card de informações do vídeo -->
+            <section class="video-info-section">
+                <div id="video-info-card" class="video-card" style="display: none;">
+                    <div class="thumbnail-container">
+                        <img id="thumbnail" src="" alt="Thumbnail" loading="lazy">
+                        <div class="play-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="thumbnail-gradient"></div>
+                    </div>
+                    <div class="video-details">
+                        <h3 id="video-title">Título do Vídeo</h3>
+                        <div class="video-meta">
+                            <span id="video-duration" class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>00:00</span>
+                            </span>
+                            <span id="video-quality" class="meta-item">
+                                <i class="fas fa-hd-video"></i>
+                                <span>1080p</span>
+                            </span>
+                            <span id="video-format" class="meta-item">
+                                <i class="fas fa-file-audio"></i>
+                                <span>MP3</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Área de progresso -->
+            <section class="progress-section">
+                <div id="progress-container" class="progress-container" style="display: none;">
+                    <div class="progress-header">
+                        <div class="progress-info">
+                            <span id="status-text">Preparando download...</span>
+                            <span id="progress-percentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar">
+                            <div class="progress-shine"></div>
+                        </div>
+                    </div>
+                    <div class="progress-details">
+                        <span id="download-speed"></span>
+                        <span id="eta"></span>
+                    </div>
+                </div>
+                
+                <div id="error-container" class="error-container" style="display: none;">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="error-content">
+                        <h4>Erro no Download</h4>
+                        <p id="error-text">Ocorreu um erro durante o download.</p>
+                        <button id="retry-btn" class="retry-btn">
+                            <i class="fas fa-redo"></i>
+                            Tentar Novamente
+                        </button>
+                    </div>
+                </div>
+
+                <div id="success-container" class="success-container" style="display: none;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="success-content">
+                        <h4>Download Concluído!</h4>
+                        <p id="success-text">Arquivo salvo com sucesso.</p>
+                        <div class="success-actions">
+                            <button id="open-folder-btn" class="action-btn">
+                                <i class="fas fa-folder-open"></i>
+                                Abrir Pasta
+                            </button>
+                            <button id="new-download-btn" class="action-btn secondary">
+                                <i class="fas fa-plus"></i>
+                                Novo Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer com informações -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <i class="fas fa-folder"></i>
+                    <span>Downloads salvos em: <strong id="download-path">Música</strong></span>
+                </div>
+                <div class="footer-stats">
+                    <span id="total-downloads">0 downloads</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Particles background (opcional) -->
+    <div class="particles-bg" id="particles-bg"></div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
